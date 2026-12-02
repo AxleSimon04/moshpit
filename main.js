@@ -13,6 +13,9 @@ const ticketList = document.querySelector('#ticketList');
 const lookupForm = document.querySelector('#lookupForm');
 const lookupCode = document.querySelector('#lookupCode');
 const lookupResult = document.querySelector('#lookupResult');
+const ticketModal = document.querySelector('#ticketModal');
+const newTicketBox = document.querySelector('#newTicket');
+const closeModal = document.querySelector('#closeModal');
 
 let selectedBand = null;   // the band the customer is looking at
 let selectedSeats = [];    // seats the customer clicked, like ['F1-2', 'F1-3']
@@ -234,12 +237,78 @@ payForm.addEventListener('submit', function(event) {
     tickets.push(newTicket);
     saveTickets();
 
-    alert('Payment successful! Your ticket code is ' + code);
+    // Show the ticket picture in a pop-up
+    newTicketBox.innerHTML = '';
+    newTicketBox.appendChild(makeTicketVisual(newTicket));
+    ticketModal.showModal();
 
     seatSection.hidden = true;
     payForm.reset();
     displayBands();
     displayTickets();
+});
+
+// ---------- Ticket picture (looks like a real concert ticket) ----------
+const SHOW_TIME = '7:30 PM';
+
+function makeTicketVisual(ticket) {
+
+    // Find the band to get the show date and venue
+    const band = bands.find(function(b) {
+        return b.id === ticket.bandId;
+    });
+
+    let eventDate = 'TBA';
+    let venue = 'Moshpit Arena';
+
+    if (band) {
+        eventDate = toDate(band.date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        venue = band.venue;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.classList.add('ticketWrap');
+
+    // Front of the ticket + back of the ticket
+    wrap.innerHTML =
+        '<div class="tFront">' +
+            '<div class="stripe"></div>' +
+            '<div class="tBody">' +
+                '<span class="label">Ticket Code</span><strong class="tCode">' + ticket.code + '</strong>' +
+                '<span class="label">Event</span><strong>' + ticket.bandName + '</strong>' +
+                '<div class="tRow">' +
+                    '<div><span class="label">Date</span><strong>' + eventDate + '</strong></div>' +
+                    '<div><span class="label">Time</span><strong>' + SHOW_TIME + '</strong></div>' +
+                '</div>' +
+                '<span class="label">Seats</span><strong>' + ticket.seats.join(', ') + '</strong>' +
+                '<span class="label">Place</span><strong>' + venue + '</strong>' +
+                '<div class="tScan"><span>SCAN</span><div class="qr"></div><span>ME!</span></div>' +
+            '</div>' +
+            '<div class="stripe"></div>' +
+        '</div>' +
+        '<div class="tBack">' +
+            '<p class="tSmall">MOSHPIT TICKETING</p>' +
+            '<div class="hand">&#129304;</div>' +
+            '<h3>' + ticket.bandName + '</h3>' +
+            '<p class="tSmall">LIVE IN CONCERT</p>' +
+            '<p class="tPaid">' + ticket.seats.length + ' seat(s) | PHP ' + ticket.total + '</p>' +
+            '<p class="tSmall">PAID VIA ' + ticket.method.toUpperCase() + '</p>' +
+        '</div>';
+
+    // Draw the QR code from the ticket code (only if the QR library loaded)
+    const qrBox = wrap.querySelector('.qr');
+
+    if (typeof QRCode !== 'undefined') {
+        new QRCode(qrBox, { text: ticket.code, width: 80, height: 80 });
+    } else {
+        qrBox.textContent = 'QR';
+    }
+
+    return wrap;
+}
+
+closeModal.addEventListener('click', function() {
+    ticketModal.close();
 });
 
 // ---------- My tickets (purchase history) ----------
@@ -263,12 +332,9 @@ function displayTickets() {
 
     mine.forEach(function(ticket) {
 
-        const box = document.createElement('div');
-        box.classList.add('ticketBox');
-        box.innerHTML = '<h3>' + ticket.bandName + '</h3>' +
-                        '<p>Code: <strong>' + ticket.code + '</strong></p>' +
-                        '<p>Seats: ' + ticket.seats.join(', ') + '</p>' +
-                        '<p>Paid: PHP ' + ticket.total + ' via ' + ticket.method + ' on ' + ticket.date + '</p>';
+        const item = document.createElement('div');
+        item.classList.add('ticketItem');
+        item.appendChild(makeTicketVisual(ticket));
 
         const printBtn = document.createElement('button');
         printBtn.type = 'button';
@@ -294,9 +360,13 @@ function displayTickets() {
             displayTickets();
         });
 
-        box.appendChild(printBtn);
-        box.appendChild(cancelBtn);
-        ticketList.appendChild(box);
+        const buttons = document.createElement('div');
+        buttons.classList.add('ticketButtons');
+        buttons.appendChild(printBtn);
+        buttons.appendChild(cancelBtn);
+        item.appendChild(buttons);
+
+        ticketList.appendChild(item);
     });
 }
 

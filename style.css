@@ -226,6 +226,94 @@ th { background: var(--line); }
 
 footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
 
+
+/* ===== Ticket picture ===== */
+.ticketWrap {
+    --notch: var(--bg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+/* inside the pop-up the "bite" color must match the pop-up color */
+dialog .ticketWrap { --notch: var(--panel); }
+
+.tFront, .tBack {
+    position: relative;
+    width: min(270px, 100%);
+    min-height: 440px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* the round bites on the left and right sides */
+.tFront::before, .tFront::after, .tBack::before, .tBack::after {
+    content: "";
+    position: absolute;
+    top: 68%;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--notch);
+}
+
+.tFront::before, .tBack::before { left: -15px; }
+.tFront::after, .tBack::after { right: -15px; }
+
+/* Front (white) */
+.tFront { background: #ffffff; color: #1d2340; display: flex; flex-direction: column; }
+.stripe { height: 18px; background: repeating-linear-gradient(135deg, #e11d48 0 10px, #ffffff 10px 20px); }
+.tBody { flex: 1; padding: 14px 22px; display: flex; flex-direction: column; gap: 2px; }
+.tBody .label { font-size: 12px; font-style: italic; color: #8a8fa6; margin-top: 8px; }
+.tBody strong { font-size: 15px; }
+.tBody .tCode { letter-spacing: 1px; }
+.tRow { display: flex; justify-content: space-between; }
+.tRow div { display: flex; flex-direction: column; }
+.tScan { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-weight: bold; font-size: 13px; }
+.qr { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; }
+
+/* Back (red) */
+.tBack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 20px;
+    color: white;
+    background:
+        radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.12) 0 45px, transparent 46px),
+        radial-gradient(circle at 88% 70%, rgba(255, 255, 255, 0.10) 0 80px, transparent 81px),
+        linear-gradient(160deg, #e11d48, #4c0519);
+}
+
+.tBack h3 { margin: 6px 0; font-size: 26px; letter-spacing: 2px; }
+.tSmall { font-size: 12px; letter-spacing: 2px; margin: 0; }
+.tPaid { font-size: 18px; font-weight: bold; margin: 14px 0 0; }
+.hand { font-size: 64px; }
+
+/* Tickets in "My Tickets" and the pop-up */
+.ticketItem { margin-bottom: 25px; text-align: center; }
+.ticketButtons button { margin: 0 6px; }
+
+dialog {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    width: min(680px, 94vw);
+    text-align: center;
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
 /* Phone layout */
 @media (max-width: 700px) {
     .hero h1 { font-size: 30px; }
