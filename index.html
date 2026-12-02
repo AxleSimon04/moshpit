@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moshpit | Live Concert Tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="logo">MOSHPIT</div>
+        <div class="topbar-right">
+            <span id="userInfo"></span>
+            <a href="admin.html" id="adminLink" hidden>Admin</a>
+            <button id="themeBtn" type="button">Light / Dark</button>
+            <button id="authBtn" type="button"></button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Loud nights. Real seats.</h1>
+        <p>Pick your band, pick your seat, and get your ticket in minutes.</p>
+        <input type="text" id="searchInput" placeholder="Search a band...">
+    </section>
+
+    <div class="container">
+
+        <!-- Band List -->
+        <h2>Upcoming Shows</h2>
+        <div id="bandList" class="slides"></div>
+
+        <!-- Seat Plan (hidden until a band is chosen) -->
+        <section id="seatSection" hidden>
+            <h2 id="seatTitle"></h2>
+            <div class="stage">STAGE</div>
+            <div class="mapwrap"><div id="map"></div></div>
+            <p class="legend">Gray = taken. Red = your seat. Price depends on the section. Max 6 seats per purchase.</p>
+
+            <form id="payForm">
+                <p id="seatSummary">No seats selected.</p>
+                <select id="payMethod" required>
+                    <option value="">Payment Method</option>
+                    <option>GCash</option>
+                    <option>Credit Card</option>
+                    <option>Cash on Pickup</option>
+                </select>
+                <button type="submit">Pay Now</button>
+                <button type="button" id="closeSeats">Close</button>
+            </form>
+        </section>
+
+        <!-- My Tickets -->
+        <h2>My Tickets</h2>
+        <div id="ticketList"></div>
+
+        <!-- Ticket Lookup -->
+        <h2>Ticket Lookup</h2>
+        <form id="lookupForm">
+            <input type="text" id="lookupCode" placeholder="Enter ticket code (MP-XXXXXX)">
+            <button type="submit">Check</button>
+        </form>
+        <p id="lookupResult"></p>
+
+        <!-- How It Works -->
+        <h2>How It Works</h2>
+        <ol class="how">
+            <li>Hover a band and press "Choose Seats".</li>
+            <li>Click your seats on the arena plan.</li>
+            <li>Log in as a customer (only needed when you pay).</li>
+            <li>Choose a payment method and pay.</li>
+            <li>Keep your ticket code. Show it at the gate.</li>
+        </ol>
+    </div>
+
+    <footer>Moshpit Ticketing | BSIS Computer Programming 1 Final Project</footer>
+
+    <script src="shared.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

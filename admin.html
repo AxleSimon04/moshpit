@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moshpit | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">MOSHPIT ADMIN</div>
+        <div class="topbar-right">
+            <span id="userInfo"></span>
+            <a href="index.html">View Site</a>
+            <button id="themeBtn" type="button">Light / Dark</button>
+            <button id="authBtn" type="button"></button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <h2>Manage Bands</h2>
+
+        <form id="bandForm">
+            <input type="text" id="bandName" placeholder="Band Name" required>
+            <input type="text" id="bandGenre" placeholder="Genre" required>
+            <input type="date" id="bandDate" required>
+            <input type="number" id="bandPrice" placeholder="Base Price" min="1" required>
+            <input type="text" id="bandImg" placeholder="Photo (images/band.jpg or a link)">
+            <input type="text" id="bandHoverImg" placeholder="Hover photo (optional)">
+            <button type="submit" id="submitBtn">Add Band</button>
+            <button type="button" id="cancelBtn" hidden>Cancel</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr><th>Band</th><th>Genre</th><th>Date</th><th>Price</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="bandTable"></tbody>
+        </table>
+
+        <h2>Sales</h2>
+        <p id="salesTotal"></p>
+
+        <table>
+            <thead>
+                <tr><th>Code</th><th>Customer</th><th>Band</th><th>Seats</th><th>Total</th></tr>
+            </thead>
+            <tbody id="salesTable"></tbody>
+        </table>
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

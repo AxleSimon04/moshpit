@@ -1,0 +1,244 @@
+/* ===== MOSHPIT STYLE (index.html + admin.html) ===== */
+
+/* Colors are saved as variables so light/dark mode is easy */
+:root {
+    --bg: #0e0f14;
+    --panel: #181a22;
+    --text: #f3f3f6;
+    --muted: #9b9eab;
+    --line: #2a2d38;
+    --accent: #e11d48;
+}
+
+body.light {
+    --bg: #f3f4f7;
+    --panel: #ffffff;
+    --text: #15161c;
+    --muted: #636775;
+    --line: #dcdee5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Top bar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 5%;
+    background: var(--panel);
+    border-bottom: 3px solid var(--accent);
+}
+
+.logo { font-size: 24px; font-weight: bold; letter-spacing: 3px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.topbar a { color: var(--accent); font-weight: bold; text-decoration: none; }
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 110px 5% 90px;
+    /* Layer 1: dark shade so the text is readable. Layer 2: your photo. Layer 3: backup color if the photo is missing. */
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+                url("images/hero.jpg"),
+                linear-gradient(160deg, #3b0a17, #0e0f14 70%);
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero h1 { font-size: 44px; margin: 0 0 10px; }
+.hero p { color: #c9c9d3; margin: 0 0 25px; }
+.hero input { width: 100%; max-width: 420px; }
+
+.container { max-width: 1000px; margin: auto; padding: 10px 5% 40px; }
+h2 { margin-top: 40px; border-left: 5px solid var(--accent); padding-left: 10px; }
+
+/* Inputs and buttons */
+input, select {
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+button {
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+button:hover { border-color: var(--accent); }
+
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 15px; }
+
+/* Band slideshow: the hovered band grows and shows its hover photo */
+.slides { display: flex; gap: 12px; height: 60vh; min-height: 400px; }
+
+.slide {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    cursor: pointer;
+    background-image: var(--pic);
+    background-size: cover;
+    background-position: center;
+    transition: flex 0.5s ease, filter 0.4s;
+}
+
+.slides:hover .slide { filter: brightness(0.6); }
+
+.slides .slide:hover, .slides .slide:focus-within {
+    flex: 3.2;
+    filter: none;
+    background-image: var(--hoverPic);
+}
+
+.vname {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    white-space: nowrap;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    transition: opacity 0.3s;
+}
+
+.slide:hover .vname, .slide:focus-within .vname { opacity: 0; }
+
+.info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 22px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.4s;
+}
+
+.slide:hover .info, .slide:focus-within .info { opacity: 1; transform: none; }
+.info h3 { margin: 0 0 6px; font-size: 28px; }
+.info p { margin: 3px 0; font-size: 14px; }
+.info button { margin-top: 10px; }
+
+.buyBtn, #payForm button[type="submit"], #bandForm button[type="submit"], #lookupForm button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+.buyBtn:disabled { background: #555; cursor: not-allowed; }
+
+/* Seat plan */
+#seatSection { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 25px; }
+
+.stage {
+    max-width: 520px;
+    margin: 0 auto 20px;
+    padding: 12px;
+    text-align: center;
+    background: linear-gradient(#ffcf5c, #b8862a);
+    color: #2a1a00;
+    font-weight: bold;
+    border-radius: 0 0 80px 80px;
+}
+
+.mapwrap { overflow-x: auto; padding-bottom: 10px; }
+
+/* 4 sections: Left, Floor, Right on top, Upper tier below */
+#map {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas: "L F R" "U U U";
+    gap: 24px 32px;
+    justify-content: center;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.sec h4 { font-size: 13px; color: var(--muted); margin: 0 0 6px; text-align: center; }
+.sec.L { grid-area: L; }
+.sec.F { grid-area: F; }
+.sec.R { grid-area: R; }
+.sec.U { grid-area: U; }
+
+.grid { display: grid; grid-template-columns: repeat(var(--c), 22px); gap: 5px; justify-content: center; }
+
+.seat {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid #ffcf5c;
+    background: transparent;
+    border-radius: 7px 7px 3px 3px;
+    transition: transform 0.1s;
+}
+
+.seat:hover:not(:disabled) { transform: scale(1.25); background: rgba(255, 207, 92, 0.35); }
+.seat.taken { background: var(--line); border-color: var(--line); cursor: not-allowed; }
+.seat.chosen { background: var(--accent); border-color: var(--accent); }
+.legend { text-align: center; color: var(--muted); font-size: 13px; }
+
+/* Tickets */
+.ticketBox {
+    background: var(--panel);
+    border: 1px dashed var(--accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.ticketBox h3 { margin: 0 0 8px; }
+.ticketBox p { margin: 4px 0; }
+.ticketBox button { margin: 8px 8px 0 0; }
+
+/* Tables (same idea as the student management table) */
+table { width: 100%; border-collapse: collapse; background: var(--panel); margin-top: 10px; }
+th, td { border: 1px solid var(--line); padding: 12px; text-align: left; }
+th { background: var(--line); }
+
+.editBtn { background: #3498db; color: white; border: none; margin-right: 5px; }
+.deleteBtn { background: #e74c3c; color: white; border: none; }
+
+.how li { margin-bottom: 8px; color: var(--muted); }
+
+footer { text-align: center; padding: 25px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+/* Phone layout */
+@media (max-width: 700px) {
+    .hero h1 { font-size: 30px; }
+    .slides { flex-direction: column; height: auto; }
+    .slide { min-height: 200px; }
+    .vname { display: none; }
+    .info { opacity: 1; transform: none; }
+    form input, form select, form button { width: 100%; }
+}
+
+/* When printing, only show the tickets */
+@media print {
+    .topbar, .hero, #bandList, #seatSection, #lookupForm, #lookupResult, .how, footer, button, h2:not(:nth-of-type(2)) {
+        display: none !important;
+    }
+}
